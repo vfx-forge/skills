@@ -1,0 +1,165 @@
+VFX Forge Skills License (VFX-SL) 1.0
+SPDX-License-Identifier: LicenseRef-VFX-SL-1.0
+
+Copyright (c) 2026 Viewport SIA, registration number 40203769599, Latvia.
+Contact: licensing@viewport.lv
+Canonical text: https://viewport.lv/licenses/vfx-sl-1.0.txt
+
+
+1. Terms
+
+"Licensor" means Viewport SIA. "The Skills" means the VFX Forge agent skills
+and Claude Code plugin files that the Licensor publishes under this license,
+changed or not, and any part of them. "You" means the person or organization
+using them. "Your organization" means you, the companies you control, that
+control you or that share a controller with you, and the people you or they
+have taken on to work on your projects, paid or not. A community or server
+whose members do not work on the same projects is not one. Acts of companies
+or accounts you control, or done for you, count as yours.
+
+This license does not cover the VFX Forge MCP server, Studio plugin or the
+Licensor's other products.
+
+
+2. Acceptance
+
+You accept this license by copying, using, changing or sharing the Skills.
+Its rules are both promises you make and conditions of your license, and
+anything done outside them is not licensed, whether or not you accepted.
+
+
+3. What you may do
+
+Subject to the rest of this license, the Licensor gives you a worldwide,
+non-exclusive, royalty-free and irrevocable license (it ends only as section
+9 says), for as long as copyright in the Skills lasts, to:
+
+a. install, copy, show and use the Skills, including for paid work;
+b. change them; and
+c. share copies of them, changed or not, for example as a public fork on
+   GitHub or in your team's repository.
+
+
+4. Sharing
+
+When you share the Skills, keep the license file, with its copyright notice,
+in each skill's folder and, if you share the plugin, in its folder. Where a
+file cannot go along (a video, a post, a chat, a single rules file), link to
+this license. Share them under this license with no added terms that limit
+it. In a changed copy, your changes to the Skills' files, and any file you
+add inside a skill's folder or to the plugin's manifests, settings and
+hooks, are under this license as part of the Skills; you keep their
+copyright. Other work beside them, such as a new skill of your own, stays
+yours.
+
+
+5. What you may not do
+
+Unless the Licensor allows it by an email from licensing@viewport.lv that
+names you and what it allows, you may not:
+
+a. sell the Skills, or charge for access to them, such as through a
+   paywall, a subscription, a paid role or a sign-up for something you sell,
+   whether on their own or as the main thing a package or membership offers;
+b. make them part of what another product, plugin, AI tool or service that
+   you offer outside your organization, free or paid, does for its users,
+   such as a feature that calls on them or a hosted agent that comes with
+   them; or
+c. share outside your organization a copy of the Skills changed so that
+   another server, plugin or service, or the agent on its own, does VFX
+   Forge's part (what the Skills use VFX Forge's tools for), in its place or
+   as a fallback, such as a copy whose MCP settings point at a server that
+   is not the Licensor's, or a patch, skill, installer or settings file made
+   to make copies work that way.
+
+The Skills are the main thing a package or membership offers if it is named
+or advertised mainly for them, or if they make up most of what it holds. In
+a paid collection of skills or prompts, each one counts as a main thing.
+
+
+6. What section 5 does not stop
+
+a. Charging for your own work, such as a commission, a game or setting up a
+   client's project with the Skills in it, if they are not the main thing
+   you sell and any copy the client gets stays under this license.
+b. Asking for donations in general, or to be credited.
+c. A course, paid or not, that teaches with the Skills, walks through their
+   files and gives students copies under this license, if the Skills are not
+   the main thing it offers.
+d. A project, template, kit or collection of skills that holds copies in
+   their own folders for its users' agents, if nothing else in it is built
+   to call on them or rely on them. If it is sold, section 5a applies.
+e. An index, directory, installer or AI tool that lists, shows, summarizes
+   or safety-checks the Skills with a link to this license, or installs a
+   copy shared under this license when a user asks, if it does not charge
+   for the Skills in particular, changes them only as installing needs (such
+   as their folder or target agent), and does not set them up for anything
+   else to do VFX Forge's part.
+f. Changing your own copy for your own use, including for other tools, and
+   sharing a copy that adds other tools beside VFX Forge or is adapted to
+   another AI agent, if nothing else does VFX Forge's part, even as a
+   fallback.
+
+
+7. Ideas and your own work
+
+The ideas, techniques and facts in the Skills are free for anyone. What you
+make with their help, such as effects, textures, shaders, code and games, is
+your work, and the Licensor claims no rights in it. Settings, code and short
+notes from the Skills that you or an agent put into such work may stay there
+free of this license's conditions. That does not cover helper tools (scripts
+the agent or the plugin runs, such as the .luau scripts that come with a skill),
+a whole file of the Skills or most of one unless the file says it is an
+example to build on, or more than short passages put into a skill, prompt,
+agent instructions file, guide or course; those stay under this license.
+
+
+8. Names and logos
+
+This license gives no right to use the names or logos of VFX Forge or
+Viewport SIA, except to say truthfully what a copy is for and where it came
+from. A copy you share must not present itself as the official VFX Forge
+skills, or as made or endorsed by the Licensor. It may keep the Skills'
+names and the copyright notice. A changed copy whose plugin manifest or
+listing names who changed it, not the Licensor, meets this rule, and so does
+a fork kept only to send the Licensor changes.
+
+
+9. Breach
+
+If you break this license, it ends 30 days after you learn of the breach,
+unless within those 30 days you stop it and undo what you can. For a breach
+of section 5, also tell the Licensor at licensing@viewport.lv. A cure keeps
+your license and settles the breach, unless the breach was deliberate, broke
+section 5 or caused the Licensor a loss. A further breach of section 5
+within 12 months of your notice ends your license at once. People who got
+copies from you keep their licenses as long as they follow this one.
+
+
+10. No warranty, limited liability
+
+As far as the law allows, the Skills come as is, without any warranty, and
+the Licensor is not liable for any loss or damage arising from them or this
+license. This does not limit liability for intent or gross negligence, for
+death or personal injury, under product liability law, or any other
+liability the law does not let a license limit, nor a consumer's mandatory
+rights.
+
+
+11. Governing law
+
+Latvian law governs this license, and the courts of Latvia decide disputes
+about it, though the Licensor may also bring a claim where you are based or
+where a breach happens. A consumer keeps the protection of the mandatory
+laws and the courts of the country where they live.
+
+
+12. Other terms
+
+a. If you send the Licensor a change to the Skills, such as a pull request,
+   you give it a worldwide, irrevocable license, free of charge and for as
+   long as copyright in the change lasts, to use, change and share it on any
+   terms, including in its products, and confirm you have the right to.
+b. Parts others made keep their own terms, as noted where they appear.
+c. If a court finds part of this license unenforceable, the rest still
+   applies. A delay in enforcing it is not a waiver.

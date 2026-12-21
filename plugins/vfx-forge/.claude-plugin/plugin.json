@@ -1,0 +1,14 @@
+{
+  "name": "vfx-forge",
+  "description": "Skills and the MCP server that let an agent make, tune and preview Roblox VFX with VFX Forge in Studio.",
+  "author": {
+    "name": "Viewport SIA",
+    "url": "https://zili.dev"
+  },
+  "homepage": "https://zili.dev",
+  "license": "LicenseRef-VFX-SL-1.0",
+  "privacyPolicyUrl": "https://zili.dev/privacy",
+  "termsOfServiceUrl": "https://zili.dev/terms",
+  "icon": "./icon.svg",
+  "version": "2026.12.28"
+}
