@@ -1,64 +1,57 @@
 # Matching a reference
 
-Read this whenever the user gives a reference: a video, frames, a picture, or an effect in a place you may not read. Make the effect look like it, not only share its idea. The pinned tools enforce the loop below: they find the reference's elements, hold back every number until each is decided, and order each preview's elements by what is most wrong.
+For a video, frames or a picture the effect has to look like. The build loop in `SKILL.md` sets the pace; this page is how to pin the reference, take it apart, and read the numbers beside it.
 
-## Pin
+## Pin it
 
-1. **Open a Lab tab** (lab.zili.dev, signed in): the analysis and every number run there. A gate that says `needs_lab` has none connected.
-2. **Cut the frames** of only the stretch the effect plays, at 30 fps or the clip's own rate when lower, and a plate from just before it (vfx-forge skill, reference/effects/files.md, Reference). Look at them as you cut them.
-3. **Write the block** on the root of `<Name>.fx.json`: `frames`, `fps`, `start`, `plate` and a `camera` at the shot's own view. Every preview of the tree then pairs the build with its frame; leave `camera` out of previews so `camera_matched` stays true.
-4. **Build a `Stage`** matching the reference's backdrop (sky, ground, lighting, ClockTime) beside the root, never inside it, and out of `targets`.
+1. A Lab tab (lab.zili.dev, signed in, not Safari) runs the analysis and the numbers. Without one, `gate` says `needs_lab`: tell the user what to open and write the element list meanwhile.
+2. Cut the frames of only the stretch the effect plays, at 30 fps or the clip's own lower rate, and a plate from just before it (vfx-forge skill, reference/effects/reference-block.md, Cutting frames). Look at them as you cut, with 2x crops of each part at its peak.
+3. Write the `reference` block on the root of the effect file (`frames`, `fps`, `start`, `plate`, `camera` at the shot's own view) with no layers yet, and save.
+4. Build a `Stage` like the reference's backdrop (sky, ground, lighting, ClockTime) beside the root, never inside it, and leave it out of `targets`. Sky, light and ClockTime are the user's `Lighting`: write the old values in the notes file before you change them, and put them back for the finish views and for good.
 
-## Inventory
+## Take it apart
 
-Before any layer value, look at the frames yourself:
-- **The identity traits:** the 2 or 3 things a viewer would name the effect by. Build those first, in full. A build that would pass for a generic effect in the same colors is missing one.
-- **Light and ink at the peak:** which parts brighten the scene and which darken it (dark smoke, inked rims, shadows). Ink is easy to miss and often what makes it read.
-- **What is not a particle:** camera shake, an FOV punch, light on the ground, a hit-stop, an impact frame. Each is an element (`primitives.md`).
-- **Each element:** how it is drawn (card, mesh, beam, bolt), its colors at core and edge, its size against the subject, flat or camera-facing, bright or inked, what it does over time, and, from a 2x crop at its peak, its smallest detail and tone count. Build textures and sizes to that detail scale: it does the most for a close match.
+The analysis proposes regions that change, not parts: the list is yours. Write it from the frames:
 
-## The element loop
+- **Identity traits:** what a viewer would name the effect by. A build that would pass for a generic effect in the same colors is missing one.
+- **Form in space:** a frame is one view of a thing with depth. For whatever stays longer than about half a second, write its parts and the plane or volume each fills, what each passes in front of and behind, and what a player sees from the side and above. One shape in the frame is often two parts overlapping. A part that lines up only after an offset, a squash or a roll toward the camera lies in another plane than you think.
+- **Light and ink:** which parts brighten the scene and which darken it. Dark smoke, inked rims and shadows are easy to miss and often what makes it read.
+- **What is not a layer:** camera shake, an FOV punch, light on the ground, a hit-stop, an impact frame.
+- **Each element:** its outline (torn, soft or a clean curve, and what crosses it), colors at edge and core, the edge's being the one to type (`color.md`), size against the subject, flat or camera-facing, what it does over time, its smallest detail and how many tones it has.
 
-Once, before the first layer value:
+Then, in one save: decide every proposal and uncovered region `effect_reference` lists (in an element's `proposed`, or in `dropped` with what it is), add an element with `from`, `to` and `rect` for what no box shows (`uncovered` checks boxes only, never what sits inside one), and list identity elements first, since unbuilt ones come back in file order. An open gate means every region is decided, not that the list is complete.
 
-1. **Read `effect_reference`** once `analysis.state` is `done`: proposals, uncovered regions, `coverage.limit` and the parts' strip.
-2. **Decide every proposal and uncovered region** in one save: in an element's `proposed` (several ids merge; one id in two elements splits, each with its own `rect`), or in `dropped` with what it is.
-3. **Add what no element names.** `uncovered` checks boxes only (`inside_boxes`): specks falling into a core or rocks orbiting in a disk never show there. Every part in the strip, every moving patch of the reference's change map and every inventory item no element names becomes an element with `from`, `to` and `rect`.
-4. **Map nodes:** an element's `nodes` are the hosts that build it and nothing else (never the shared phase Attachment), so its cell shows it alone. One not built yet has no `nodes` and reads absent.
-5. **Build every element,** or report it as left out and why; never swap one for a simpler one without saying so.
+## Rebuild it, one element at a time
 
-Then passes, until two in a row raise no element's `match.delta`, or the time is gone:
+1. **Name its 1 to 3 main elements,** what is left when everything small is hidden.
+2. **For each, write what the frames show:** a picture of a thing or a solid, how many sizes and how large against the body, see-through or not, does its picture change while it lives, is it hard, soft or torn, how fast does it leave and stop. Its picture changes and its outline stays (a ball whose skin moves): try one sprite with an animated sheet first (`library_search`, `sphere` and `orb`, `type: "flipbook"`); a solid ball may sit inside it.
+3. **Pick its picture beside the reference,** with the calls in `SKILL.md`, Textures: by what it is as well as by role, 20 or more seen, the best two each next to the same crop of the frame. Compare outline, holes, edge and detail size. No setting repairs the wrong picture.
+4. **Build that one element alone,** step 4 of the build loop for it, the crop beside the picture. Only when its line says "none" comes the next one.
+5. **Then the small things that are in the frames,** and nothing else: no ring, crack, flash or sparkle because such effects usually have one.
 
-1. **The preview's `order` is the work order:** absent elements first, then changed, then by `hidden_drop`. An order of `no nodes, changed, file order` means no Lab tab answered or the gate is closed: fix that first. The top three are this pass's targets, however small or late; everything below them is the keep list. Every identity element gets a pass of its own.
-2. **Fix each target from its cell:** its `numbers` (`size` in fractions of the frame, `brightness_p50`, `white_pct`, `edge_softness`, `pieces`), its `lint` line, and its picture judged by the reference panel, not your notes.
-3. **Try 2 to 4 versions** of each identity element and of any element a pass failed on, against the same moment, differing in approach (texture or footprint, sheet or static, cards or mesh or beam, one layer or a light and dark pair) or in a key value by 30% or more. Keep the closest. When a trait fails the same way twice, change its approach, not its numbers.
-4. **Fix or waive every open lint finding in the same save.** Waive only where the reference needs the look, with what it shows: `"waive": { "even_lifetime": "a strobe: every flash lives one frame" }`. Never change a value only to clear a check, and take a waiver out when a preview proves it wrong.
-5. **Preview the targets** with `elements` naming them at their last cells' moments, so `match.delta` compares. Revert or retry a fix whose `delta` did not rise, and recheck the keep list in the context pairs.
-6. **Check motion at the hold** (fully formed and moving): `effect_preview` with `motion: { at, span, elements }`, a call of its own. Signs first: `radial.sign` and `turn.sign` must match the reference's, or flip the direction (In or Out, the sign of RotSpeed or an orbit). Then divide the element's Speed, RotSpeed and orbit speeds by `speed_ratio`; never read an absolute speed off frames (a compressed reference reads 1.3 to 2 times slow). A still build gets the reference's signs and `direction` first; a still reference means the build should stop; a high `too_fast` means judge the fast pieces by eye.
-7. **Past about half way, remove before you add.** Ask of every frame: does anything read as a card, a box, a copy or a pixel? Fix that first.
+## Compare two versions
 
-**The instrument is the numbers, never a score.** Read the paired `numbers`, `match.delta` and the motion signs, not your own rating: a score you chase drifts brighter, denser and more saturated. When the run allows, a fresh subagent that sees only the pairs and the identity traits can name the trait furthest off; check its answer in the numbers.
+Give each version its own element: `disk`, and `disk_b` with `"version_of": "disk"` and its own `nodes`, which takes the crop and span of `disk`. One `effect_preview` with `elements: ["disk", "disk_b"]` draws each alone beside the same crop. Judge by the pictures, since the numbers include both. Then delete the loser and its element.
 
-| Thought | Reality |
-|---|---|
-| "`uncovered` is empty, so every piece is named" | It checks boxes only. Read the strip and the change map. |
-| "The top element is small or late; I'll build it at the end" | It is first because it is missing: this pass's first target. |
-| "A range clears `even_lifetime`" | On a strobe that is a waiver with its reason. |
-| "This pass looks better overall" | Only a raised `match.delta` and a kept keep list say so. |
+For the view from the side, pass a `camera` of your own, turned 90 degrees, with `solo` on the element. The element cells keep the block's camera. Otherwise leave `camera` out, so the pairs match.
 
-## What frames hide
+## Read the numbers
 
-A build from frames alone gets a dense realistic effect's beats right and misses these patterns:
+Field by field: vfx-forge skill, reference/effects/judging.md. What misleads:
 
-- **Density:** up to about 150 emitters and 2,400 particles a hit, most layers faint and invisible alone. Expect several layers per element. Nearly all emit at time 0, timing in the curves.
-- **Fire is many small licks, not one mass:** about ten layers of 4x4 or 8x8 lick or puff flipbooks (frames about a quarter of the cell), 15 to 45 particles each, Size 50 to 100 for a 100-stud blast, Speed 190 to 560 with Drag 2 to 9. Each runs orange to near black over its life at LightEmission -0.5 to -2.6, so the top goes dark by itself and hands off into smoke; a separate dark layer over the fire reads as a dome.
-- **Saturated color against a bright sky** is LightEmission -0.3 to -10 with Brightness 3 to 155, about 30 for most, on licks, dots, specs and debris; Brightness 1 to 6 at LightEmission 0 or above washes to cream.
-- **Sparks that reach the frame edge are fast:** two to four dot layers of 150 to 200 particles, Speed 500 to 1,600 with Drag 5 to 20, ZOffset 27 to 37 over the fire.
-- **The floor is dozens of faint flat layers** (rings, crescents, cracks, wind slashes, dust) at 100 to 280 studs, life 0.25 to 1 s, LightEmission 0.3 to 1 at Brightness 0.1 to 1.5, rarely more opaque than Transparency 0.4.
-- **The smoke tail is many faint, long, lit particles:** 8x8 smoke sheets, 25 to 35 particles a layer, lives of 4 to 20 s, Transparency never below about 0.92, and here, unlike the Look rules' LightInfluence 0, LightInfluence 1 so the sky lights them gray.
-- **Textures are plain and their footprint sets the numbers:** grayscale, simple, mostly 512 px or less, filling little of their cells (dots 1%, rings 3%, licks 5%, smoke 7%, glows 10%). Fuller textures on the same numbers read as white balls and a slab: scale Size by the ratio of the footprints' widths and lower Brightness for a fuller one.
+- `numbers` measure the whole crop with everything playing, though the picture beside them shows the element alone. Read `present.adds` first: near 0 they describe the other layers.
+- A dark element has a negative `adds`. That is working ink, not a missing layer.
+- Keep background in every `rect`: past half of the crop, `drawn`, `pieces` and `edge_softness` stop meaning the element.
+- `match.delta` compares with the element's very last cell. Preview one moment, edit, preview the same moment with nothing between. Particles draw anew each play, so preview once twice without an edit: a change inside that spread is noise.
 
-## Preview limits
+A change is kept when `match.delta` rose; without `match`, when `mismatch.change` is below 0 and the pair looks closer (say so in the report). A score chased alone drifts brighter and denser: the identity traits decide a tie.
 
-- A served sheet cell is 1024 / grid px. A particle wider on screen than its cell goes soft: use 2x2 or one frame for large near layers.
-- `effect_preview` cannot render past the duration it reports. For a long clip, render 4 to 8 frames a call; 16 at maxSide 2048 can time out and slow the calls after it.
+**Motion,** once the whole is up: `effect_preview` with `motion: { at, span, elements }` at the hold. Fix a direction when both sides answer with a high `share` and opposite signs, then divide the element's speeds by `speed_ratio`. A slow turn: two stills 0.5 s apart.
+
+**Past half way, remove before you add.** If something reads as a card, a box, a copy or a pixel, fix that first.
+
+## Limits
+
+- A served sheet cell is 1024 / grid pixels. A particle wider on screen than its cell goes soft: use 2x2 or one image for large near layers.
+- Preview a long clip 4 to 8 frames a call; 16 at `maxSide` 2048 can time out.
+- A dense realistic explosion hides its layer count: `recipes/realistic-blast.md`.

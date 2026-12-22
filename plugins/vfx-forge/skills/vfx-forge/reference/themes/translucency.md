@@ -17,7 +17,7 @@ A translucent theme lets whatever is behind a window show through it: the 3D vie
 | `tooltip_transparencies.background`, `tooltip_transparencies.text` | Tooltips. |
 | `windows.<layer>.transparency` | A layer's picture, which draws over the body's fill (read reference/themes/format.md). |
 
-A fill picks its transparency by its color key, so a fill in `colors.surface` takes `color_transparencies.surface`. There is no blur behind a window: what shows through is sharp.
+A fill picks its transparency by its color key, so a fill in `colors.surface` takes `color_transparencies.surface`. What shows through is sharp unless the layer's `blur` is set (reference/themes/format.md, Layer fields).
 
 ## The text shadow
 

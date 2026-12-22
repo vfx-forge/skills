@@ -9,7 +9,7 @@ Import only assets the user owns or has the rights to use. Trust what the user t
 | The Studio selection | `{ "selection": true }` imports every asset in what the user has selected. |
 | Instances in the place | `{ "paths": ["Workspace.Fx.Emitter", "StarterGui.Hud.Icon"] }` imports the assets those instances use. |
 | An asset id | `{ "texture": 123 }`, `{ "sound": 123 }`, `{ "mesh": 123 }`. |
-| A frame list | `{ "frames": [101, 102, 103], "fps": 24 }`, the ids in play order. |
+| A frame list | `{ "frames": [101, 102, 103], "fps": 24 }`, the ids in play order. `fps` is 16 when left out. |
 | A sprite sheet | `{ "sheet": 123, "columns": 8, "rows": 8, "fps": 30 }`. |
 | Studio's interface (CoreGui and PluginGuiService) | `library_scan` with `sources: ["core_gui", "plugin_guis"]`, then import the ids it reports. |
 
@@ -94,14 +94,10 @@ A watch that saw an element step only once or twice is not enough to tell a rate
 { "items": [{ "added": ["a1b2"], "skipped": 0 }, { "added": [], "skipped": 1, "held": [{ "id": "e5f6", "name": "Fire burst" }] }] }
 ```
 
+`notes` on an item says what it became when that is not one row an asset: a Folder or Model of numbered mesh parts lands as one mesh sequence, and the note says how to avoid it.
+
 One entry per item, in order: the ids of the rows it added, how many it skipped because the library already held them, and in `held` the rows that hold them, each once, by `id` and `name`: use that id as you would a new row's. A row held under another name is still the same asset. Every item is checked, and every path found, before any lands: a bad item refuses the whole call as `bad_request`, and a path that names nothing as `not_found`.
 
 A large import (a selection or paths holding thousands of assets) is classified and added a little at a time over several frames, so Studio stays responsive; the call answers once every row has landed. The whole call is one step in the library's own undo history, "Agent import", unless the user changed the library while it ran, which leaves the rest of the import in a step of its own after theirs.
 
-An answer has room for about 4,500 ids. Past that, an item's `added` is cut short, the item says how many ids it left out in `more`, and the answer carries `"truncated": true`; `held` goes in after every item's `added`, and is cut the same way, counted in `held_more`:
-
-```json
-{ "items": [{ "added": ["a1b2", "c3d4"], "skipped": 3, "more": 1200 }], "truncated": true }
-```
-
-Every row was still added. To find the ones left out, import into a folder of their own (`folder`) and list it with `library_list`, or tag them (`tags`) and search for the tag.
+Past about 4,500 ids an answer is cut (`truncated`, `more`): every row was still added, so import into a folder of its own and list it.

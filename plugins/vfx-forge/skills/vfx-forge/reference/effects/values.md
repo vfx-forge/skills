@@ -52,6 +52,9 @@ Both maps are keyed by the name the plugin's panel shows: the effect's own row (
 | ColorSequence | `[[time, color], ...]`, the same rules |
 | curve | a preset name (`"linear"`, `"easeIn"`, `"easeOut"`, `"easeInOut"`), or `[point, ...]`: a point is `[x, y]` (a corner) or `{ "at": [x, y], "in": [x, y], "out": [x, y] }`, x from 0 to 1 in order, y up |
 | ValueCurve | a curve over a piece's life: `{ "channels": n, "linked": bool, "keys": [{ "time", "value": [one per channel], "envelope", "left": [[dt, dv] per channel], "right": [[dt, dv] per channel] }] }`, 1 key or more, times from 0 to 1 in order, every number within what a float32 holds (about 3.4e38). A number `n` is a flat curve; `[[time, value, envelope?], ...]` is linear keys with flat handles, `value` a number for every channel or one per channel. In the full form `channels` (if given) must match the row, `linked` is inferred as every channel equal when left out, and `envelope` (0 or more), `left` and `right` are optional; a handle may be one `[dt, dv]` for every channel. Read answers the full form. |
+| Instance | the instance's path in the place as text, `"Workspace.Fx.End"`, in an effect file's `values` too, where it may name a node the same save makes |
+| Path | a list of 2 to 64 anchors `{ "position", "left", "right" }` (mesh.md, Motion) |
+| StateList | a list of up to 32 states (mesh.md, Motion; the full shape is in the row's description) |
 | authored NumberSequence | `{ "curve": curve, "from": n, "to": n, "envelope"?: [n, ...], "smoothness"?: n }` |
 | authored ColorSequence | `{ "gradient": [[time, color, alpha?], ...], "blend"?: "linear" or "oklab" }` |
 

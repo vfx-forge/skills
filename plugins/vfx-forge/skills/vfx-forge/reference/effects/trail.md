@@ -1,6 +1,6 @@
 # The Trail (`trail`)
 
-A Trail plays as an effect of its own: an emit switches it on in place, between its two Attachments, and what it drew fades over its own `Lifetime`. Inside a mesh piece, a lightning's `Bolt` folder or a moving part, it draws the piece's path.
+A Trail plays as an effect of its own: an emit switches it on in place, between its two Attachments, and what it drew fades over its own `Lifetime`. Inside a mesh piece, a lightning's `Bolt` folder or a moving part, it draws the piece's path. What to put it on and how to dress it: crafting-forge-vfx skill, `moving-parts.md`.
 
 ## Rows
 

@@ -1,6 +1,8 @@
 # Uploads
 
-A **temporary** row is one not on Roblox yet: `temporary: true` in a listing. It is either a lab export, which lives only in Studio's memory and is lost when the plugin reloads, or a texture or flipbook imported from files, whose ids are temporary ones. A file import goes on as its temporary ids, which only this Studio session draws; a lab export's texture, sheet or mesh goes on as in-memory content, which shows while the place is open and no save keeps (its frames, mesh sequence or Material cannot, `not_uploaded`). An upload of either moves what it was applied to onto the uploaded ids (see reference/library/assets.md, What applying writes). Upload either to keep it.
+A **temporary** row is one not on Roblox yet: `temporary: true` in a listing. It is either a lab export, which lives only in Studio's memory and is lost when the plugin reloads, or a texture or flipbook imported from files, whose ids are temporary ones. An upload of either moves what it was applied to onto the uploaded ids (applying.md). Upload either to keep it.
+
+Upload only when the user asked for it. Otherwise say which rows wait, and that Upload all in the library sends them. Give a row its `description` first (`library_edit`), or it uploads with a stock one.
 
 A lab export lands queued for upload: one row, which is a texture, a mesh or a mesh sequence, or for an export of both two rows, the mesh or mesh sequence and then a Material (or Material flipbook) when its Material card names a texture tab. Nothing uploads until the user presses Upload all in the library's uploads, or `library_upload` uploads each row. A mesh sequence uploads each distinct mesh of its frames once, and a Material each distinct map once.
 
@@ -14,7 +16,7 @@ It needs the `upload` permission, which is Blocked until the user allows it in V
 
 ## The agreement
 
-The first upload ever asks the user, in Studio, to agree to the terms of uploading. The call waits on their answer. If they decline, it refuses as `not_started` and nothing uploads; do not ask again unless the user says to.
+The first upload ever asks the user, in Studio, to agree to the terms of uploading. The call waits up to 240 seconds on their answer, then answers `not_agreed`: the prompt stays open, so call again once they have agreed. If they decline, it refuses as `not_started` and nothing uploads; do not ask again unless the user says to.
 
 ## One job per row
 

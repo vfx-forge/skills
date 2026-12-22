@@ -3,8 +3,8 @@
 Skills for working with VFX Forge in Roblox Studio through its MCP server (`https://mcp.zili.dev/forge`).
 
 - `vfx-forge`: how to use the MCP tools: effects, the Asset Lab, shaders, the library, themes and Studio permissions.
-- `crafting-forge-vfx`: making, tuning and polishing particle effects.
-- `crafting-forge-textures`: making and judging textures, node stacks and mesh effects.
+- `crafting-forge-vfx`: building and fixing effects: meshes, beams, lightning, particles, light and camera.
+- `crafting-forge-textures`: making textures, flipbooks and meshes for effects.
 
 ## Install
 

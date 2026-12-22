@@ -1,0 +1,21 @@
+# Node files on disk
+
+With `lab_sync`, the account's node files (`.wgsl`, and the `.luau` mesh generators) are files under `lab/` in your project folder, kept alike with the account both ways while the Lab tab stays open: `lab/fire/glow.wgsl` is the account file `fire/glow.wgsl`. You edit them with your own read and edit tools, so no file's text passes through a tool call and an edit costs only its lines.
+
+1. Start forge-sync in the project folder (reference/effects/files.md, Starting; the same server Studio's effect files use, and one is enough for both).
+2. Call `lab_sync` with the `port` and `secret` it printed. The first start in a Lab tab asks the user to allow it there; Chrome may then ask to let lab.zili.dev reach the device. Safari cannot sync.
+3. The first start pairs both sides: a file on one side only is copied to the other, and a file that differs is a conflict (below). A start answers within 20 s even when the pairing is not done, and `pending` counts the files still on their way: before you read or edit anything under `lab/`, call `lab_sync` with `{ "status": true }` until `pending` is 0, or until every file it still counts is listed under `skipped` as trying again. The sync keeps trying those by itself, so leave them alone. From then on, each save reaches the account 1.5 s after the last change to it, and each change in the Lab reaches the disk.
+4. After a save, `lab_sync` with `{ "status": true }` answers `verdicts`: each file sent from disk with its `state` (`clean`, `problems` with line and column, or `unchecked` for a generator no Studio has loaded yet). Fix and save again.
+
+The rules:
+
+- **Both changed is a conflict.** Neither side is overwritten: the Lab's text goes to `lab/.conflicts/<path>` and the status lists the path under `conflicts`. Merge the copy into `lab/<path>` and save it. Only a save made after a `lab_sync` answer (a start or a `status`) listed the conflict settles it, and its text goes to the Lab. The list holds at most 64 and `conflicted` counts them all: settle the ones listed, then call `status` for the rest. A save before that, or after the user changed the file in the Lab again (the copy is rewritten and the conflict is listed again), overwrites nothing and the conflict stays: call `status`, merge the copy again, and save. Once it is settled the copy is yours to delete.
+- **Deleting a file under `lab/` deletes the account file**: it goes to Recently deleted, where the user can restore it. A file deleted in the Lab stays on disk and is listed under `deleted`; it is sent again only once you change it.
+- **Deleting more than 5 files at once, or all the synced files when there are two or more, deletes none.** That looks like a moved or emptied folder, so the sync stops and `stopped` says how many files went. Put them back and start the sync again, or delete them with `lab_shader_delete`, then start it again.
+- **Renaming moves the account file.** A delete and a new file with the same text in one save are a move.
+- **Keep backups in `lab/.backups/`.** Nothing under a folder whose name starts with `.` is synced. A copy anywhere else under `lab/` declares the same node id as its original, so it is not sent: the status lists it under `duplicates` with the file that holds the id.
+- `skipped` lists a file the sync could not send, and why (too large, not UTF-8, a path the Lab refuses). One it is still trying says when it tries again.
+- The sync state lives in `lab/.sync-state.json`, so a reload or a new server port resumes where it left off: call `lab_sync` again with the new port and secret. Do not edit it.
+- A save from disk is not a checkpoint of the file's history in the Lab.
+- `{ "stop": true }` ends the sync. So do the user's Stop in the Lab's status bar and the server no longer answering: `status` then says `running: false` and `stopped` says why. When the user stopped it, do not start it again unless they ask.
+- The sync runs in its Lab tab and ends with it. After a reload, or another tab taking the Lab over, `status` says `running: false` with no `stopped`: call `lab_sync` again with the port and secret. Saves under `lab/` reach the account only while the sync runs. With the tab closed, no Lab answers at all.

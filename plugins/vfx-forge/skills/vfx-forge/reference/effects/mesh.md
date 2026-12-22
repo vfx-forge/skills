@@ -1,8 +1,31 @@
 # The mesh effect (`forge_mesh`)
 
+The rows. The craft is crafting-forge-vfx, meshes.md.
+
 Each emit flies copies ("pieces") of the template part for their `Lifetime`. At most 500 pieces are alive at once across every mesh effect in the place. Past that, new pieces are dropped, so a dense effect looks sparser than its `EmitCount` says.
 
-`effect_add` makes the plain Mesh: a MeshPart template (a box until a mesh goes on with `library_apply`) holding an empty `EmitOnFinish` folder, whose effects play where each piece ends.
+`effect_add` and an effect file make the plain Mesh, its Orientation None: a MeshPart template, a box at first, holding an empty `EmitOnFinish` folder, whose effects play where each piece ends.
+
+## The template
+
+In an effect file its look is the node's `props`, beside the effect's `values`:
+
+```json
+{
+  "name": "Shell",
+  "effect": "forge_mesh",
+  "props": { "MeshId": "rbxassetid://123", "Size": [4, 4, 4], "Material": "Neon", "CastShadow": false },
+  "values": { "EmitCount": 1, "Lifetime": [0.3, 0.4], "Size": [[0, 0.4], [1, 1.2]], "Color": [[0, "#8fd0ff"], [1, "#2a5bff"]] }
+}
+```
+
+- **`MeshId`** is an address, a Lab output or a library row (file-textures.md). **`Shape`** (`"Ball"`, `"Cylinder"`, `"Block"`) takes its place, never both. Neither: a box.
+- **`Size`** here is in studs, and left out it is the mesh's own; the `Size` in `values` is a factor on it over each piece's life.
+- **Color** is the effect's row. A picture goes on a Decal node under it.
+- A mesh Studio cannot fetch is `waiting` and the rest is written.
+- A prop the file never gave stays as Studio has it, so a mesh put on with `library_apply` survives a save. One it gave and then drops goes back to a new template's.
+
+Outside a file `library_apply` puts the mesh on, and `studio_execute_luau` sets the part's `Material` and `Size`.
 
 ## Appearance over a piece's life
 
@@ -16,9 +39,9 @@ All four take modifiers whose `from` and `to` are whole curves or sequences. Eac
 
 ## Rows
 
-A row left unset rests where a fresh ParticleEmitter's counterpart does: `Rate` 20, `Lifetime` 5 to 10, `Speed` 5, `Orientation` FacingCamera (a mesh that should keep its own pose, such as a slash or a ring, wants None), `Shape` Box, `ShapeStyle` Volume, `ShapeFace` Outward, `ShapePartial` 1, `EmissionDirection` Top, `TimeScale` 1, and 0 or off for the rest of the motion. `EmitCount` is 1, `EmitDelay` and `EmitDuration` 0. Three mean something else: `Size` is 1 as on a particle, but a factor on the template, not studs; `Color` is the template's own color, since it replaces the part's color rather than tinting a texture; `Enabled` is off, since on it starts the effect's own loop.
+A row left unset rests where a fresh ParticleEmitter's counterpart does: `Rate` 20, `Lifetime` 5 to 10, `Speed` 5, `Orientation` FacingCamera (one `effect_add` or an effect file makes carries None, its own pose), `Shape` Box, `ShapeStyle` Volume, `ShapeFace` Outward, `ShapePartial` 1, `EmissionDirection` Top, `TimeScale` 1, and 0 or off for the rest of the motion. `EmitCount` is 1, `EmitDelay` and `EmitDuration` 0. Three mean something else: `Size` is 1 as on a particle, but a factor on the template, not studs; `Color` is the template's own color, since it replaces the part's color rather than tinting a texture; `Enabled` is off, since on it starts the effect's own loop.
 
-- Emit: `EmitCount` pieces per emit, `EmitDelay`, `EmitDuration` (seconds emitting at `Rate` while `Enabled`; 0 emits `EmitCount` once), `DestroyDelay`. `EmitDelay`, `DestroyDelay` and `FlipbookChangeDuration` are ranged (reference/effects/values.md).
+- Emit: `EmitCount` pieces per emit, `EmitDelay`, `EmitDuration` (seconds emitting at `Rate`, with `Enabled` off; 0 emits `EmitCount` once), `DestroyDelay`. `EmitDelay`, `DestroyDelay` and `FlipbookChangeDuration` are ranged (reference/effects/values.md).
 - Emission: `Speed` (a NumberRange, the launch speed along `EmissionDirection`; it is not the clock; hidden and unused under Orbit, which places pieces on the ring, and under Gravity with `OrbitLaunch`, which picks the launch speed itself), `SpreadAngle`, `Lifetime` (a NumberRange, seconds per piece; the effect's duration is its max), `Rotation` (degrees per axis; for a random start, a randomizer on it, `perAxis: true` to draw each axis apart), `RotSpeed`, `Orientation`, `Enabled`, `Rate`. Shape: `Shape`, `ShapeFace`, `ShapeStyle`, `ShapePartial`.
 - Motion: `Acceleration`, `Drag`, `TimeScale` (the clock: a multiplier on the effect's time, 0 freezing it; to play a whole effect faster, forces included, raise this), `LockedToPart`, `VelocityInheritance`, `WindAffectsDrag` (`Acceleration`, `Drag`, `VelocityInheritance` and `WindAffectsDrag` are hidden and unused under Orbit), `Turbulence` (studs a piece wanders off its path) and `TurbulenceFrequency` (how fast the wander changes; shown when `Turbulence` is above 0).
 - Force (its own card in the Properties window, listed with the effect's rows): `Force` is None, Gravity or Orbit. `ForceTarget` is optional: with none set the force centers on the emitter (the part or attachment the template sits in, or the template itself when loose), about its up axis; set it to an Attachment, BasePart or Model path to center on that instead. With None it is ignored. A target that is gone when the effect emits leaves the force on the emitter, as if none were set; only a target that leaves while pieces fly stops pulling those pieces. To switch a pull off, set `Force` to None. Each force has its own rows, hidden until chosen but still settable:

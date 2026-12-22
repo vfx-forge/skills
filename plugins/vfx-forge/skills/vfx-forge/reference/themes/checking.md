@@ -42,7 +42,3 @@ Fills stack in a ladder: `colors.base` (the window), then `colors.surface` (card
 3. The accents: a primary button's label in `colors.foreground` against `colors.primary`; errors (`colors.secondary`) and warnings (`colors.tertiary`) telling apart from the accent.
 4. Every popup: the open dropdown, the menu, the tooltip, the flyout, the callout and the prompt, each against the window under it.
 5. The pictures: whether text still reads over the brightest part of each background, and each toolbar glyph over its button.
-
-## Backups and restoring
-
-Before the first change to a theme in a session and before every delete, the plugin stores the theme (read reference/themes/overview.md). When the user dislikes the result, `theme_list` names the backups and `theme_import` with a backup's id brings the old theme back as a new theme, active at once.

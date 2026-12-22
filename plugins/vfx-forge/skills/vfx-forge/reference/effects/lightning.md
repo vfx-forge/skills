@@ -1,6 +1,8 @@
 # The lightning (`forge_lightning`)
 
-Each emit strikes `Count` bolts (1 to 5 reads as one storm) from the lightning's Attachment to an end, each with its own shape and timing, built from meshes (or blocky parts under Style Segments). `lightning` is Lightning (legacy), kept for places that use it: add new lightning as `forge_lightning`.
+Each emit strikes `Count` bolts (1 to 5) from the lightning's Attachment to an end, each with its own shape and timing.
+
+**A strike that reads:** `Jagged` 0.05 to 0.2, `Detail` 8 to 24, `Width` 0.3 to 1.5, `Style` Glow, `Appear` Strike, `Hold` 0.05 to 0.15 with one `Restrikes`, `Disappear` Thin, `Light` 4. Put an impact flash and sparks in `EmitOnImpact` and the riders in `Bolt`. The bolt is thicker than its forks, and every strike has another shape. For crackle on a surface use particle arcs instead (crafting-forge-vfx, particles.md).
 
 `effect_add` makes an Attachment named `ForgeLightning` holding an `End` Attachment 20 studs below it and three folders: `EmitOnImpact`, `Bolt` and `EmitAlong`. Every row below takes `effect_set` values; most take modifiers, so a randomizer gives each bolt its own value. Each row's own description comes from `effect_read` with `targets`.
 

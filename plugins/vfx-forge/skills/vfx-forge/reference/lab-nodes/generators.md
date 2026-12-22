@@ -2,7 +2,7 @@
 
 A custom generator is a Luau file that builds a shape for the mesh half from numbers. It is a `.luau` node file in the user's account, stored beside the web Lab's `.wgsl` files (`Meshes/slash_arc.luau`), and the Studio plugin loads each one as a stage like the built-in generators: `lab_node_catalog` with `half: "mesh"` lists it with `custom: true`, `lab_node_edit` adds it with a mesh tab (`tab: "mesh"` for the active one) and its `id` as `stage`, and its schema rows are its card's props.
 
-Write one only when no built-in generator, with modifiers after it, makes the shape (read reference/lab-nodes/mesh.md first). A ring, a sweep or a sphere plus a bend, twist or taper covers most VFX meshes.
+Write one only when no built-in generator, with modifiers after it, makes the shape (read mesh.md first). A ring, a sweep or a sphere plus a bend, twist or taper covers most VFX meshes.
 
 ## The tools
 
@@ -11,10 +11,10 @@ Write one only when no built-in generator, with modifiers after it, makes the sh
 | `lab_mesh_read` | A `.luau` file's `source`, `hash`, `line_count`, `state` and `problems`; with `lines` or `search`, only part of the source. | none |
 | `lab_mesh_write` | A new file, or a whole file's source replaced. | none |
 | `lab_mesh_edit` | Exact text replacements in a file. | none |
-| `lab_mesh_render` | The file built in a connected Studio, drawn from four sides. | `lab` |
+| `lab_mesh_render` | The file built and drawn from four sides: by the web Lab on a web target, by the target's Studio on a Studio target. | `lab` and `screenshots`, on a Studio target only |
 | `lab_mesh_delete` | The file to Recently deleted, unless a saved project or a recipe still uses it. | none |
 
-The account's files are listed by `lab_shader_list`, which shows every file, `.wgsl` and `.luau`, with its `state`. Only `lab_shader_write` and `lab_shader_edit` refuse a `.luau` path (`use lab_mesh_write for a .luau file`); `lab_shader_move` and `lab_shader_make_folder` work on both kinds, but a file keeps its kind: a `.luau` file does not move to a `.wgsl` path. The first three need no web Lab tab for a real file (a scratch file needs one open). `lab_mesh_render` needs a connected Studio with VFX Forge's MCP bridge on (`studio_ping`), and answers `no Studio is connected; open Studio with VFX Forge and turn its MCP bridge on` when there is none.
+The account's files are listed by `lab_shader_list`, which shows every file, `.wgsl` and `.luau`, with its `state`. Only `lab_shader_write` and `lab_shader_edit` refuse a `.luau` path (`use lab_mesh_write for a .luau file`); `lab_shader_move` and `lab_shader_make_folder` work on both kinds, but a file keeps its kind: a `.luau` file does not move to a `.wgsl` path. The first three need no web Lab tab for a real file (a scratch file needs one open). On a web target `lab_mesh_render` needs only the web Lab open, and builds the file once, at its defaults or your `props`. Its empty `problems` does not cover mirrored or collapsed UVs, or a range that breaks at its ends: look at the checker, render at each `min` and `max`, and once a Studio is connected read `state` with `lab_mesh_read`.
 
 - `path` is names joined by `/`, ending in `.luau`. A path starting `~/` is a scratch file: a probe, never shown in the Lab, never a stage in Studio, wiped when the Lab tab closes (a reload of the same tab within 30 s keeps it; reference/shaders/overview.md, Probe in scratch, says what a wipe answers). Probe there, then `lab_shader_move` the file to a real path to keep it and use it.
 - `lab_mesh_read` answers `path`, `hash`, `source`, `line_count`, `state` and `problems`. `state` is `clean` (a Studio loaded this version and found nothing wrong), `problems` (with each one's `line`, `col` and `message`) or `unchecked` (no Studio has loaded this version yet). The server never runs your code: only a Studio checks it. On a long file, read only what you need: `lines` (`{ "from": 40, "to": 80 }`, counted from 1, both ends in) answers those lines as `source` with `from` and `to`, and `search` (a text, case-sensitive) answers `matches`, each line holding it with its `line` number, and no `source`; both together search within the range. Read the lines a problem names, not the whole file again.
@@ -37,7 +37,7 @@ The account's files are listed by `lab_shader_list`, which shows every file, `.w
 
 A file missing from both `stages` and `unloaded` has not reached that Studio: a scratch file, a path that is not the one you wrote, a Studio on another account, or a plugin older than `unloaded` (its answer never carries the field). An older plugin can miss a file written while it runs: with the Asset Lab window closed, turning the MCP bridge off and on in VFX Forge's settings makes it fetch every file it lacks. `lab_mesh_render` builds the text it is sent, so a file can render and still not be a stage: the catalog is what says whether the Asset Lab can use it. Restarting Studio, reopening the place or reloading the Lab changes none of this; read `unloaded` first.
 
-## The loop
+## The calls, in order
 
 1. `lab_mesh_write` with a new `path` and your `source`. Read `state` and `problems`.
 2. `lab_mesh_render` the same `path` and look. The picture wears a checker, which shows which way the UVs run. Fix what the picture or `problems` show with `lab_mesh_edit`, and render again.
@@ -72,7 +72,7 @@ end
 return generator
 ```
 
-- `sdk_version`: the contract the file is written against. Write `generator.sdk_version = 1`, which is what vfx-forge skill, reference/lab-nodes/generators.md describes. A file without one is refused, and so is one asking for a newer version than the plugin knows.
+- `sdk_version`: the contract the file is written against. Write `generator.sdk_version = 1`, which is what vfx-forge skill, generators.md describes. A file without one is refused, and so is one asking for a newer version than the plugin knows.
 - `id`: unique across every generator, built-in and custom, declared on the line described above.
 - `name`: what the user picks the shape by.
 - `schema`: the card's rows (below). Leave it out for a shape with no settings.
@@ -88,7 +88,7 @@ return generator
 - `uvs`: one Vector2 per vertex.
 - `triangles`: three 1-based vertex indices per face.
 - `colors` (optional): one Color3 per vertex, multiplied into the part's color.
-- `alphas` (optional): one opacity per vertex, 0 to 1. Any alpha makes the part transparent (read reference/lab-nodes/mesh.md, Making meshes that work in a game, before using it).
+- `alphas` (optional): one opacity per vertex, 0 to 1. Any alpha makes the part transparent (read mesh.md, Making meshes that work in a game, before using it).
 
 One UV per vertex: where a seam needs two UVs at one position (a cylinder's `u = 1` column against its `u = 0` column), make two vertices there. Build with `ctx.draft` rather than by hand.
 
@@ -111,7 +111,7 @@ Each row is `{ key, name, type, default, min?, max?, int?, options?, visible_whe
 - `min`, `max`: a number row's range. `int = true`: whole numbers only.
 - A `Color3` row reaches `params` as its `default` until someone picks a color, then as three numbers, `{ r, g, b }`, so a `Color3.new(...)` default hands the row over in two shapes. Write the default as numbers (`default = { 1, 0.5, 0 }`) and read the row as `Color3.new(table.unpack(params.tint))`.
 - `visible_when`: `{ key, equals?, any_of?, negate? }` shows the row only while another row's value matches.
-- `animate = false` keeps a number or `Color3` row from taking modifiers, so it holds still while the clip plays. Every other number and `Color3` row animates like a built-in one (reference/lab-nodes/mesh.md, Animating), and the generator is built again at each frame with that frame's values, so build from `params` alone: nothing kept between builds.
+- `animate = false` keeps a number or `Color3` row from taking modifiers, so it holds still while the clip plays. Every other number and `Color3` row animates like a built-in one (mesh.md, Animating), and the generator is built again at each frame with that frame's values, so build from `params` alone: nothing kept between builds.
 
 Every key appears once. Name the keys the way the built-in cards do (`radius`, `inner_radius`, `sides`, `steps`), so an agent or a user reading the card knows them.
 
@@ -279,7 +279,7 @@ A recipe is checked like a generator: folded at its defaults and at both ends of
 
 A recipe that loads with warnings (a knob name, too many knobs, an end over the limit) is `clean`, and its warnings come back as `warnings`, each with its `line` and `message`, beside `problems`: from `lab_mesh_render`, and from `lab_mesh_read` once a Studio has loaded the version. A fresh `lab_mesh_write` or `lab_mesh_edit` answers only what a Studio reported in the seconds it waits, so read the file again, or render it, to see them. Fix what they say before the recipe is used much: nothing else shows them.
 
-`lab_mesh_render` builds a recipe file as it builds a generator, with the account's loaded files for its `custom:` imports, and `lab_node_catalog` lists a recipe with `kind: "recipe"` and its `imports`. A shared project carries every file a recipe imports, pinned to the version it used.
+A recipe builds and renders only in Studio, on a Studio target; the web Lab refuses it and says so. There `lab_node_catalog` lists it with `kind: "recipe"` and its `imports`. A shared project carries every file a recipe imports, pinned to the version it used.
 
 ### A complete recipe
 
@@ -324,7 +324,7 @@ end
 return recipe
 ```
 
-Yours is the same file under your own id (`custom.leaf_blade_wide`), written with `lab_mesh_write`, looked at with `lab_mesh_render`, and added with `lab_node_edit` as its `stage`, the loop above.
+Yours is the same file under your own id (`custom.leaf_blade_wide`), written with `lab_mesh_write`, looked at with `lab_mesh_render`, and added with `lab_node_edit` as its `stage`, as above.
 
 ## Refusals
 
@@ -337,4 +337,4 @@ Yours is the same file under your own id (`custom.leaf_blade_wide`), written wit
 | `no_match`, `many_matches` | An edit's `old` occurs nowhere, or more than once without `all`. |
 | `taken`, `full` | A move onto a taken path, or the account holds as many files as it may. |
 | `busy` | More changes in a second than the account may make. Try again in a moment. |
-| `no_studio` | `lab_mesh_render` found no connected Studio. |
+| `no_studio` | The render's target is a Studio, and it is not connected. |

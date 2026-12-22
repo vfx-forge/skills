@@ -2,25 +2,17 @@
 
 A VFX Forge theme is the look of the plugin in the user's Studio: a named set of styles, and the active theme's current style colors every window, panel, popup and control the plugin draws. The theme_ tools list, read, write, switch to, delete and import themes, and preview the active one on a board of the plugin's own components. They act through the plugin once its Studio Bridge is on, and need no Lab tab.
 
-## The tools
+## Permission
 
-| Tool | What it does | Permission |
-|---|---|---|
-| `theme_list` | Every theme (name, builtin, active, current_style, its style names) and the backups (id, name, kind, at). | none |
-| `theme_read` | One theme in full: every style's config as stored, or one style with `style`. | none |
-| `theme_edit` | Runs ops on one theme, all or nothing: create, rename, add_style, remove_style, rename_style, select, set. | `themes` |
-| `theme_apply` | Switches the plugin to a theme, at its current style or a style you name. | `themes` |
-| `theme_delete` | Deletes a theme after storing a backup, and answers the backup's code. | `themes` |
-| `theme_import` | Adds a theme from an export string or from a backup's id, and answers its link backgrounds' states. | `themes` |
-| `theme_preview` | A picture of the active theme on the board, over a backdrop you pick. | `screenshots` |
-
-`themes` is Ask by default. A call that answers `permission_required` names the rows it needs: call `studio_request_permission` with them (`["themes"]`, or `["screenshots"]` for the preview) and wait while the user answers in Studio. `permission_blocked` means the user has turned that row off in VFX Forge's settings: tell them, do not retry.
+Reading needs none, `theme_preview` needs `screenshots`, and every tool that writes needs `themes`. `themes` is Ask by default. A call that answers `permission_required` names the rows it needs: call `studio_request_permission` with them (`["themes"]`, or `["screenshots"]` for the preview) and wait while the user answers in Studio. `permission_blocked` means the user has turned that row off in VFX Forge's settings: tell them, do not retry.
 
 ## Every write switches to its theme
 
 `theme_edit`, `theme_apply` and `theme_import` leave the theme they touched active and applied in the user's Studio, at that theme's current style. The switch stays after you are done, exactly as if the user had picked the theme; nothing puts the previous theme back. That is why `theme_preview` always shows the active theme: it is the one you just wrote. Deleting the active theme puts the plugin on the built-in default look until a theme is applied again.
 
 ## Built-in themes
+
+The user may hold 50 themes of their own.
 
 A theme with `builtin: true` (the one named Default) is never edited or deleted. To change one, duplicate it: a `create` op with `from` set to its name makes a copy that is yours, its Studio-bound colors turned into plain hexes, and the rest of the ops in that call edit the copy.
 
@@ -35,16 +27,13 @@ The theme editor in Studio can save two themes with the same name; `theme_list` 
 - The last 10 backups are kept, edits and deletes together, newest first. `theme_list` lists them with their `id`, `name`, `kind` and `at` (Unix seconds).
 - To restore one, call `theme_import` with `backup` set to its id. It lands as a new theme (as `Name (1)` when the name is taken) and becomes the active theme. To let the user restore one by hand, give them the `code` from `theme_delete`: the theme list's Import takes it.
 
-## The loop
+## The calls, in order
 
-1. `theme_list`, then `theme_read` the theme the user means (one style at a time with `style` when it is large).
-2. A built-in theme: `create` a copy of it first.
-3. `theme_edit` with the ops (read reference/themes/format.md). It switches to the theme.
-4. Read the answer's `links` (read reference/themes/backgrounds.md): `asking` means the user is being asked about a host in Studio, or chose Allow once for it (that link may already be showing).
-5. `theme_preview` on each backdrop, `bright`, `dark` and `busy`, and read `missing` and `links` (read reference/themes/checking.md).
-6. Change what reads badly and preview again, until every surface reads well on all three.
+1. `theme_read` the theme the user means; copy a built-in with `create` first.
+2. `theme_edit` (format.md). Read the answer's `links` when it wrote a link (backgrounds.md).
+3. `theme_preview` on `bright`, `dark` and `busy` (checking.md). Read `missing`: a surface in it was not checked. Change what reads badly until every surface reads well on all three.
 
-Read reference/themes/format.md before the first edit, reference/themes/backgrounds.md before writing a link, reference/themes/translucency.md before setting any transparency, and reference/themes/checking.md before judging a preview.
+Setting any transparency: translucency.md first.
 
 ## Refusals
 

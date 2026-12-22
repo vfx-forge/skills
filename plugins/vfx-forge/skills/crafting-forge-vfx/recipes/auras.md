@@ -2,7 +2,7 @@
 
 An aura is a loop wrapped around a character. It reads as power when it has all three scales: a **dark silhouette** of flame around the body, from the feet to about 2 studs above the head; **main flames** in the palette's mid tones in front of it, with a small pale core; and **small detail**, bright specks and a quiet glow on the ground. It reads as bad as a few huge sheets, one flat color, a card flashing behind the body, muddy smoke or a line of sparks.
 
-Build it one layer at a time (`../SKILL.md`, The loop), in the order below, with the palette from `../color.md` written down first. These layers are a complete aura that reads in daylight and at night; anything more stays only if the aura is better with it. Every layer is `Enabled` true, `LockedToPart` true, LightInfluence 0, and flipbooks are OneShot.
+These are a flame aura's layers. For another kind keep the host, the three scales and the budget, and give layers 1 to 3 its own shape (arcs, ribbons, crystals, rays). Build the flame (2) first, since it is what a viewer names, then 1, 3, 4, 5 and 6. Together they are a complete aura that reads in daylight and at night; anything more stays only if the aura is better with it. Every layer is `Enabled` true, `LockedToPart` true, LightInfluence 0, and flipbooks are OneShot.
 
 ## The host
 
@@ -16,13 +16,13 @@ ZOffset sorts the layers: back -1, flame 0.6, core 0.8, specks 2. With one ZOffs
 - Rate 60, Lifetime 0.6 to 1, Speed 1 to 2, Drag 2, Acceleration (0, 3, 0), Rotation -15 to 15, FacingCameraWorldUp.
 - Size [[0,1.2],[0.35,3],[1,0.8]], Transparency [[0,1],[0.15,0.2],[0.7,0.45],[1,1]].
 - LightEmission -1, Brightness 1, Color [[0,"#6a22c0"],[0.4,"#3d0f78"],[1,"#12031f"]].
-- A stylized flame 4x4 flipbook, opened with `library_preview` first.
+- A stylized flame 4x4 flipbook, opened with `library_preview` first. None fits: the Flame recipe in `crafting-forge-textures`, recipes.md.
 
-**2. Flame, the main shapes.** The same flipbook in front, smaller and denser.
+**2. Flame, the main shapes, built first.** The same flipbook in front, smaller and denser.
 - Rate 90, Lifetime 0.55 to 0.9, Speed 1 to 2, Drag 2, Acceleration (0, 3, 0), Rotation -15 to 15, FacingCameraWorldUp.
 - Size [[0,0.6],[0.35,1.7],[1,0.4]], Transparency [[0,1],[0.15,0.1],[0.65,0.3],[1,1]].
 - LightEmission 0, Brightness 1.5, Color [[0,"#b46cff"],[0.2,"#7b2fd6"],[0.6,"#4a1290"],[1,"#1a0533"]].
-- No flame grows past about 3 studs: the silhouette comes from many overlapping licks. At ZOffset 0.6 flames cross the face in about half the frames; when the face must read, use -1.3 so the fire frames the character from behind. Flames bunched on the upper body rise too fast: lower Acceleration and Speed until the legs are covered.
+- No flame grows past about 3 studs: the silhouette comes from many overlapping licks. At ZOffset 0.6 flames cross the face in about half the frames; when the face must read, move the body layers back together (back -2.9, flame -1.3, core -1.1) so the fire frames the character from behind. Flames bunched on the upper body rise too fast: lower Acceleration and Speed until the legs are covered.
 
 **3. Core, the pale heat.** Small pale licks on the same ring.
 - Rate 45, Lifetime 0.4 to 0.7, Speed 1 to 2.5, Drag 2, Acceleration (0, 3, 0).
@@ -49,8 +49,9 @@ ZOffset sorts the layers: back -1, flame 0.6, core 0.8, specks 2. With one ZOffs
 
 - **Overlap, never flash.** A continuous layer keeps at least 4 particles alive (Rate x Lifetime), fading in over at least its first 15% of life and out over its last 40%.
 - **No big static card.** A still texture larger than about 4 studs in a loop reads as a card blinking behind the character.
-- **Almost no smoke.** At most one toon puff that erodes in its sheet, and only if the aura is better with it.
-- **Upright sprites obey the ground.** `effect_lint`'s `ground_cut` covers them: raise the body Part or shrink the flames' birth Size until it is clear.
-- **Other colors:** keep the structure and swap the palette: back mid into near-black, flame light tint into very dark, core white into deep, specks white into tint, ground glow tint into mid. Fire: a deep red back, yellow-white to red flames, a white-to-pale-yellow core.
+- **Almost no smoke:** at most one toon puff that erodes in its sheet.
+- **Upright sprites obey the ground.** `effect_lint`'s `ground_cut` covers them: raise the body Part or shrink the flames' peak Size until it is clear.
+- **Other colors:** keep the structure and swap the palette: back mid into near-black, flame light tint into very dark, core white into deep, specks white into tint, ground glow tint into mid. Set a layer's stops for its own Brightness, since bright orange renders yellow (`../color.md`).
+- **Fire:** the flame on a shaded sheet. Realistic: Brightness 10 and `[[0,"#ff4800"],[0.4,"#c02000"],[0.7,"#8a1000"],[1,"#1a0400"]]`; drawn: one color for life, its sheet ends it (`../particles.md`, A burning body). Both over a deep red back into near-black, a white-to-pale-yellow core, orange specks and ground glow.
 
 Judge it in daylight and once at night (`Lighting.ClockTime` 0 from code, put back after): all three scales there, the brightest thing small, nothing huge, flashing, lined up or cut by the ground, the face clear, nothing the aura would not miss.
